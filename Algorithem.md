@@ -12,7 +12,7 @@
 
 ### Algorithm
 
-for each agent a:
+for each agent a1:
 
 * let a1.new_p=P+{t}
 
