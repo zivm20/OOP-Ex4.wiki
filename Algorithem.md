@@ -38,8 +38,16 @@ for each agent a1:
 
 * * let a2.time_diff = a2.new_P_cost-a2.P_cost
 
-* * cost -= sum(a2.time_diff)
+* * cost += sum(a2.time_diff)
 
 * * edges_weight = {edge:min(a2.calcCost(edge), edges_weight[edge]) for edge in union(a2.new_R,edges_weight.keys())}
 
 Now find the agent such that cost is minimal, add the pokemon to that agent's route and update the rest of the agents
+
+
+### Explenation
+
+Each iteration we "pick" one of the agents, we will refer to it as a1, we then get the best way to add the new pokemon t to a1's route,
+we store the additional cost required to perform the update. since we changed the path that a1 takes, it might pass a pokemon that is assigned to another agent, so we store all the edges in edges_weight.
+For every other agent, we now remove a pokemon that is on edge e iff the cost it takes the agent to reach edge e from its current position is higher than the cost it took some agent as listed in edges_weight, then we update this agent's path and update edges_weight to hold the minimum values for the cost of each edge since this agent might have found a faster path. In addition, we also remove from the total cost the cost we saved by removing some of the pokemon in this agent's path.
+We find the agent a1 that got the minimum total cost and update all the agents according to it.
