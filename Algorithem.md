@@ -1,16 +1,31 @@
 ## Agent pokemon assignment algorithm
 
-for each agent:
+* let P = [order of pokemon this agent will collect], |P| = n
 
-* let $P = $[order of pokemons this agent will collect], $|R| = n$
+* let R be the route this agent will take to collect all pokemon in P
 
-* let $R$ be the route this agent will take to collect all pokemon in $P$
+* let t be some new pokemon on the graph
 
-* let $t$ be some new pokemon on the graph
 
-* let $new_R$ be the route of the fastest route between all pokemon in $P \cup {t}$ and let $time_diff$ be the difference in time to reach
-each pokemon in $P$ using the route $R$ vs the time it takes to reach each pokemon in $P$ using the route $new_R$
+for each agent a:
 
-* **return $(sum(time_diff) + time_to_reach_t)$**
+* let a1.new_p=P+{t}
 
-Now find the agent such that the value returned is minimal, and add the pokemon to that agent's route
+* let a1.new_R be the route of the fastest route between all pokemon in a1.new_P
+
+* let a1.time_diff be the difference in cost to reach each pokemon using the route R vs the time it takes to reach each pokemon in a1.new_P using the route a1.new_R
+
+* cost = sum(a1.time_diff)
+
+* for each other agent a2:
+
+* * let a2.new_p be all the pokemon in a2.P that are not on any edges in a1.new_R
+
+* * let a2.new_R be the route of the fastest route between all pokemon in a1.new_P 
+
+* * let a2.time_diff be the difference in cost to reach each pokemon using the route a2.R vs the time it takes to reach each pokemon in a2.new_P using the route a2.new_R
+
+* * cost -= sum(a2.time_diff)
+
+
+Now find the agent such that cost is minimal, add the pokemon to that agent's route and update the rest of the agents
