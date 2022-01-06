@@ -32,7 +32,7 @@ for each agent a1:
 
 * * let a2.new_P = [p for p in a2.P if (a2.calcCost( p.edge )<edges_weight[p.edge]) ]
 
-* * let a2.new_R be the route of the fastest route between all pokemon in a1.new_P 
+* * let a2.new_R be the route of the fastest route between all pokemon in a2.new_P 
 
 * * let a2.new_P_cost be the cost of each pokemon from the start according to a2.new_R
 
