@@ -6,9 +6,9 @@ The idea is simple, for each agent we have, we do the following:
 
 2. while the stack isn't empty:
 
-2. 1. find the best pokemon target for the agent
+> 1. find the best pokemon target for the agent
 
-2. 2. if the pokemon has already been assigned, push the slower agent into the stack, update the pokemon available to that agent
+> 2. 2. if the pokemon has already been assigned, push the slower agent into the stack, update the pokemon available to that agent
 
 
 The calculation for route speed:
